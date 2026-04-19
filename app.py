@@ -10,7 +10,7 @@ st.write("Predict deflection using ML models (RF, XGBoost, ANN)")
 # ------------------------------------------------------------
 # Load models
 # ------------------------------------------------------------
-rf = joblib.load("rf_model.pkl")
+#rf = joblib.load("rf_model.pkl")
 xgb_model = joblib.load("xgb_model.pkl")
 ann = joblib.load("ann_model.pkl")
 scaler = joblib.load("scaler.pkl")
@@ -34,13 +34,13 @@ input_scaled = scaler.transform(input_data)
 
 if st.button("Predict Deflection"):
 
-    rf_pred = rf.predict(input_data)[0]
+    #rf_pred = rf.predict(input_data)[0]
     xgb_pred = xgb_model.predict(input_scaled)[0]
     ann_pred = ann.predict(input_scaled)[0]
 
     st.subheader("Predictions")
 
-    st.write(f"Random Forest: {rf_pred:.6e}")
+    #st.write(f"Random Forest: {rf_pred:.6e}")
     st.write(f"XGBoost: {xgb_pred:.6e}")
     st.write(f"ANN: {ann_pred:.6e}")
 
